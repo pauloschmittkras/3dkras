@@ -1,235 +1,519 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paulo Kras — Impressão 3D</title>
-<meta name="description" content="Portfólio de peças e projetos em impressão 3D FDM: brinquedos articulados flexíveis, protótipos e peças funcionais.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Kras — Impressão 3D Sob Medida e Articulados</title>
+  <meta name="description" content="Portfólio e estúdio 3D Kras por Paulo Kras: brinquedos articulados flexíveis, protótipos funcionais e peças personalizadas em impressão 3D FDM.">
+  <meta property="og:title" content="3D Kras — Impressão 3D Sob Medida">
+  <meta property="og:description" content="Peças articuladas flexíveis, protótipos funcionais e projetos em Blender impressos camada por camada.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="imagens/dragao_articulado.png">
+  <link rel="icon" type="image/png" href="imagens/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="noise-overlay" aria-hidden="true"></div>
 
 <header class="site-header">
-  <a href="index.html"><img src="imagens/logo.png" alt="Logo da Empresa" class="header-logo"></a>
-  <nav class="main-nav">
-    <a href="#trabalhos">Trabalhos</a>
-    <a href="galeria.html">Galeria</a>
-    <a href="#processo">Processo</a>
-    <a href="#desafios">Desafios</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#contato">Contato</a>
-  </nav>
+  <div class="header-inner">
+    <a href="index.html" class="brand-link">
+      <img src="imagens/logo.png" alt="Logo 3D Kras" class="header-logo">
+      <div class="brand-text">
+        <span class="brand-name">3D <span>Kras</span></span>
+        <span class="brand-sub">por Paulo Kras · FDM Studio</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#trabalhos" class="is-active">Destaques</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="#materiais">Materiais</a>
+      <a href="#processo">Processo</a>
+      <a href="#desafios">Bastidores</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#orcamento" class="nav-cta">Simular projeto</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow mono">arquivo.gcode — camada atual: 1 / ∞</p>
-      <h1 class="hero-title">
-        <span id="typed-line" class="typed-line"></span><span class="print-head" aria-hidden="true"></span>
-      </h1>
-      <p class="hero-sub">
-        Peças impressas em FDM, camada por camada. Brinquedos articulados flexíveis,
-        protótipos funcionais e experimentos de modelagem — feitos em casa, testados na prática.
-      </p>
-      <div class="hero-actions">
-        <a href="#trabalhos" class="btn btn-primary">Ver trabalhos</a>
-        <a href="#contato" class="btn btn-ghost">Falar comigo</a>
-      </div>
-    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill mono">
+          <span class="status-pill-dot" aria-hidden="true"></span>
+          <span>estúdio em estruturação · catálogo &amp; protótipos</span>
+        </div>
 
-    <div class="hero-readout mono" aria-hidden="true">
-      <div class="readout-row"><span>material</span><span>PLA / PETG / TPU</span></div>
-      <div class="readout-row"><span>altura de camada</span><span>0.20 mm</span></div>
-      <div class="readout-row"><span>preenchimento</span><span>15%</span></div>
-      <div class="readout-row"><span>status</span><span class="status-live blinking-text-1-5s">imprimindo</span></div>
+        <p class="eyebrow mono">arquivo.gcode — camada atual: <span id="hero-layer-inline">142</span> / 240</p>
+        <h1 class="hero-title">
+          <span id="typed-line" class="typed-line">Imprimindo ideias, camada por camada.</span><span class="print-head" aria-hidden="true"></span>
+        </h1>
+        <p class="hero-sub">
+          Peças impressas em 3D FDM com precisão e acabamento cuidadoso. Brinquedos articulados flexíveis
+          (<em>print-in-place</em>), suportes funcionais e experimentos autorais modelados no Blender.
+        </p>
+
+        <div class="hero-actions">
+          <a href="galeria.html" class="btn btn-primary">Explorar galeria</a>
+          <a href="#orcamento" class="btn btn-ghost">Montar pedido sob medida</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <strong>0.12 – 0.28 mm</strong>
+            <span>Precisão por camada</span>
+          </div>
+          <div class="metric-item">
+            <strong>PLA · PETG · TPU</strong>
+            <span>Filamentos técnicos e flexíveis</span>
+          </div>
+          <div class="metric-item">
+            <strong>Print-in-place</strong>
+            <span>Articulações móveis sem montagem</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-readout mono" aria-label="Painel de telemetria de impressão">
+        <div class="readout-header">
+          <span class="readout-title">telemetria do fatiador</span>
+          <span class="status-live" id="telemetry-status">calibrado</span>
+        </div>
+
+        <div class="preset-tabs" role="tablist" aria-label="Perfis de filamento">
+          <button class="preset-tab is-active" type="button" data-preset="pla" role="tab" aria-selected="true">PLA</button>
+          <button class="preset-tab" type="button" data-preset="petg" role="tab" aria-selected="false">PETG</button>
+          <button class="preset-tab" type="button" data-preset="tpu" role="tab" aria-selected="false">TPU 95A</button>
+        </div>
+
+        <div class="readout-row"><span>material ativo</span><strong id="tel-material">PLA Fosco / Seda</strong></div>
+        <div class="readout-row"><span>temperatura bico / mesa</span><strong id="tel-temp">205 °C / 60 °C</strong></div>
+        <div class="readout-row"><span>altura de camada</span><strong id="tel-layer">0.16 mm</strong></div>
+        <div class="readout-row"><span>preenchimento padrão</span><strong id="tel-infill">15% Giroide</strong></div>
+        <div class="readout-row"><span>aplicação ideal</span><strong id="tel-use">Articulados e colecionáveis</strong></div>
+
+        <div class="telemetry-progress">
+          <div class="telemetry-progress-meta">
+            <span id="tel-job">simulação: dragao_articulado.gcode</span>
+            <span id="tel-percent">68%</span>
+          </div>
+          <div class="telemetry-bar">
+            <div class="telemetry-bar-fill" id="tel-bar"></div>
+          </div>
+        </div>
+        <p class="readout-note" id="tel-note">Excelente definição de detalhes e superfícies limpas para peças decorativas e articuladas.</p>
+      </aside>
     </div>
   </section>
 
-  <!-- GALERIA -->
-  <section id="trabalhos" class="works">
+  <!-- DESTAQUES -->
+  <section id="trabalhos" class="works section-border reveal">
     <div class="section-head">
-      <p class="eyebrow mono">/ galeria</p>
-      <h2>Trabalhos impressos</h2>
-      <p class="section-lede">Uma seleção de peças, do prototipo à peça final. Troque as imagens e as fichas técnicas pelas suas.</p>
+      <div class="section-head-copy">
+        <p class="eyebrow mono">/ destaques do catálogo</p>
+        <h2>Trabalhos &amp; Experimentos</h2>
+        <p class="section-lede">Projetos selecionados entre peças articuladas, estudos de malha e soluções funcionais. Clique em qualquer card para ampliar fotos e especificações.</p>
+      </div>
+      <a href="galeria.html" class="btn btn-ghost">Ver galeria completa →</a>
     </div>
 
-    <div class="works-grid">
-
-      <article class="work-card">
-        <div class="work-image">
-          <img src="imagens/dragao_articulado.png" alt="Dragão articulado flexível">
+    <div class="works-grid" id="home-works-grid">
+      <!-- Fallback inicial caso aberto via file://; substituído dinamicamente via products.json sobre HTTP -->
+      <article class="work-card" data-project-index="0">
+        <div class="work-media">
+          <img src="imagens/dragao_articulado.png" alt="Dragão articulado flexível" loading="lazy">
+          <div class="work-badges">
+            <span class="work-badge work-badge--material">TPU 95A</span>
+            <span class="work-badge">Articulados</span>
+          </div>
         </div>
         <div class="work-body">
           <h3>Dragão articulado flexível</h3>
           <p>Impresso em uma peça só, sem montagem — as juntas imprimem já móveis direto na mesa.</p>
-          <div class="work-stats mono">
-            <span>TPU 95A</span><span>·</span><span>14h de impressão</span><span>·</span><span>22 cm</span>
+          <div class="work-meta-footer">
+            <div class="work-stats mono">
+              <span>14h de impressão</span><span>·</span><span>22 cm</span>
+            </div>
+            <div class="print-progress" aria-hidden="true">
+              <div class="print-progress-bar" data-progress="100"></div>
+            </div>
+            <div class="work-card-action mono">
+              <span>100% validado</span>
+              <strong>Ver detalhes →</strong>
+            </div>
           </div>
-          <div class="print-progress" aria-hidden="true">
-            <div class="print-progress-bar" data-progress="100"></div>
-          </div>
-          <span class="print-progress-label mono">100% concluído</span>
         </div>
       </article>
 
-      <article class="work-card">
-        <div class="work-image">
-          <img src="imagens/malha_articulado_Blender.png" alt="Estudo de malha articulada no Blender">
+      <article class="work-card" data-project-index="1">
+        <div class="work-media">
+          <img src="imagens/malha_articulado_Blender.png" alt="Estudo de malha articulada no Blender" loading="lazy">
+          <div class="work-badges">
+            <span class="work-badge work-badge--material">PETG</span>
+            <span class="work-badge">Protótipos</span>
+          </div>
         </div>
         <div class="work-body">
-          <h3>Suporte de bancada sob medida</h3>
-          <p>Peça funcional desenhada para resolver um problema específico da bancada de trabalho.</p>
-          <div class="work-stats mono">
-            <span>PETG</span><span>·</span><span>3h de impressão</span><span>·</span><span>11 cm</span>
+          <h3>Estudo de malha articulada</h3>
+          <p>Modelagem própria no Blender com ajuste fino de folgas para movimento fluido sem atrito excessivo.</p>
+          <div class="work-meta-footer">
+            <div class="work-stats mono">
+              <span>3h de impressão</span><span>·</span><span>11 cm</span>
+            </div>
+            <div class="print-progress" aria-hidden="true">
+              <div class="print-progress-bar" data-progress="100"></div>
+            </div>
+            <div class="work-card-action mono">
+              <span>100% validado</span>
+              <strong>Ver detalhes →</strong>
+            </div>
           </div>
-          <div class="print-progress" aria-hidden="true">
-            <div class="print-progress-bar" data-progress="100"></div>
-          </div>
-          <span class="print-progress-label mono">100% concluído</span>
         </div>
       </article>
 
-      <article class="work-card">
-        <div class="work-image">
-          <img src="imagens/Velociraptor.png" alt="Velociraptor articulado flexível">
+      <article class="work-card" data-project-index="2">
+        <div class="work-media">
+          <img src="imagens/Velociraptor.png" alt="Velociraptor articulado flexível" loading="lazy">
+          <div class="work-badges">
+            <span class="work-badge work-badge--material">PLA</span>
+            <span class="work-badge">Articulados</span>
+          </div>
         </div>
         <div class="work-body">
-          <h3>Estudo de encaixe articulado</h3>
-          <p>Protótipo de teste para validar tolerância de junta antes da peça final.</p>
-          <div class="work-stats mono">
-            <span>PLA</span><span>·</span><span>2h de impressão</span><span>·</span><span>8 cm</span>
+          <h3>Velociraptor articulado</h3>
+          <p>Protótipo de teste para validar tolerância de juntas e equilíbrio das extremidades após o fatiamento.</p>
+          <div class="work-meta-footer">
+            <div class="work-stats mono">
+              <span>2h de impressão</span><span>·</span><span>8 cm</span>
+            </div>
+            <div class="print-progress" aria-hidden="true">
+              <div class="print-progress-bar" data-progress="100"></div>
+            </div>
+            <div class="work-card-action mono">
+              <span>100% validado</span>
+              <strong>Ver detalhes →</strong>
+            </div>
           </div>
-          <div class="print-progress" aria-hidden="true">
-            <div class="print-progress-bar" data-progress="100"></div>
-          </div>
-          <span class="print-progress-label mono">100% concluído</span>
         </div>
       </article>
+    </div>
+  </section>
 
-      <article class="work-card work-card--placeholder">
-        <div class="work-image work-image--empty">
-          <span class="work-image-hint mono">+ novo projeto</span>
-        </div>
-        <div class="work-body">
-          <h3>Seu próximo projeto aqui</h3>
-          <p>Copie um card acima, troque a imagem, o título e a ficha técnica.</p>
-        </div>
-      </article>
+  <!-- MATERIAIS -->
+  <section id="materiais" class="section-border reveal">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <p class="eyebrow mono">/ engenharia de materiais</p>
+        <h2>Compare os filamentos disponíveis</h2>
+        <p class="section-lede">Cada projeto pede um polímero diferente. Selecione um material para comparar comportamento mecânico, resistência e acabamento.</p>
+      </div>
+    </div>
 
+    <div class="materials-layout">
+      <div class="materials-card">
+        <div class="material-tabs" role="tablist" aria-label="Selecionar material">
+          <button class="material-tab is-active" type="button" data-mat="pla" role="tab" aria-selected="true">PLA</button>
+          <button class="material-tab" type="button" data-mat="petg" role="tab" aria-selected="false">PETG</button>
+          <button class="material-tab" type="button" data-mat="tpu" role="tab" aria-selected="false">TPU 95A</button>
+        </div>
+
+        <div class="material-summary">
+          <h3 id="mat-title">PLA — Precisão e Acabamento Visual</h3>
+          <p id="mat-desc">Biopolímero rígido com excelente estabilidade dimensional, quinas nítidas e ampla variedade de acabamentos (fosco, seda e cores sólidas). Ideal para peças decorativas, colecionáveis e brinquedos articulados.</p>
+        </div>
+
+        <div class="spec-meters">
+          <div class="spec-meter-row">
+            <span class="spec-meter-label">Rigidez estrutural</span>
+            <div class="spec-meter-track"><div class="spec-meter-fill" id="meter-rigidez" style="width: 85%"></div></div>
+            <span class="mono" id="val-rigidez">85%</span>
+          </div>
+          <div class="spec-meter-row">
+            <span class="spec-meter-label">Flexibilidade</span>
+            <div class="spec-meter-track"><div class="spec-meter-fill" id="meter-flex" style="width: 20%"></div></div>
+            <span class="mono" id="val-flex">20%</span>
+          </div>
+          <div class="spec-meter-row">
+            <span class="spec-meter-label">Resistência térmica</span>
+            <div class="spec-meter-track"><div class="spec-meter-fill" id="meter-temp" style="width: 45%"></div></div>
+            <span class="mono" id="val-temp">45%</span>
+          </div>
+          <div class="spec-meter-row">
+            <span class="spec-meter-label">Acabamento fino</span>
+            <div class="spec-meter-track"><div class="spec-meter-fill" id="meter-finish" style="width: 95%"></div></div>
+            <span class="mono" id="val-finish">95%</span>
+          </div>
+        </div>
+
+        <div class="material-uses" id="mat-uses">
+          <span class="use-tag">Brinquedos articulados</span>
+          <span class="use-tag">Miniaturas e bustos</span>
+          <span class="use-tag">Protótipos conceituais</span>
+        </div>
+      </div>
+
+      <div class="materials-visual">
+        <img src="imagens/filamentos.jpeg" alt="Carretéis de filamento para impressão 3D" loading="lazy">
+        <div class="materials-visual-caption">
+          <strong>Controle de umidade e estoque</strong>
+          <span>Filamentos armazenados e secos antes de cada impressão para evitar bolhas, fiapos e perda de resistência.</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- PROCESSO -->
-  <section id="processo" class="process">
+  <section id="processo" class="section-border reveal">
     <div class="section-head">
-      <p class="eyebrow mono">/ fluxo de trabalho</p>
-      <h2>Do modelo à peça pronta</h2>
+      <div class="section-head-copy">
+        <p class="eyebrow mono">/ fluxo de trabalho</p>
+        <h2>Do modelo digital à peça pronta</h2>
+        <p class="section-lede">Cada etapa garante que a peça saia da mesa com tolerâncias exatas e movimentação suave.</p>
+      </div>
     </div>
-    <ol class="process-steps">
-      <li class="process-step">
+    <ol class="process-grid">
+      <li class="process-card">
         <span class="process-index mono">01</span>
-        <div>
-          <h3>Modelagem</h3>
-          <p>Desenho a peça no Blender, pensando em como as juntas e articulações vão se comportar impressas.</p>
-        </div>
+        <h3>Modelagem</h3>
+        <p>Desenho e adaptação de malhas no Blender considerando folgas entre juntas, espessura de parede e centro de gravidade.</p>
       </li>
-      <li class="process-step">
+      <li class="process-card">
         <span class="process-index mono">02</span>
-        <div>
-          <h3>Fatiamento</h3>
-          <p>Ajuste de altura de camada, suportes e orientação para imprimir articulações já móveis, sem montagem.</p>
-        </div>
+        <h3>Fatiamento</h3>
+        <p>Ajuste de altura de camada, preenchimento giroide, suportes mínimos e orientação ideal para máxima resistência.</p>
       </li>
-      <li class="process-step">
+      <li class="process-card">
         <span class="process-index mono">03</span>
-        <div>
-          <h3>Impressão</h3>
-          <p>Acompanhamento das primeiras camadas e do decorrer da impressão — é onde a maioria dos problemas aparece.</p>
-        </div>
+        <h3>Impressão</h3>
+        <p>Monitoramento da primeira camada, calibração térmica e acompanhamento contínuo em impressões de longa duração.</p>
       </li>
-      <li class="process-step">
+      <li class="process-card">
         <span class="process-index mono">04</span>
-        <div>
-          <h3>Acabamento</h3>
-          <p>Remoção de suportes, teste das articulações e ajustes finos antes da peça ir para a galeria.</p>
-        </div>
+        <h3>Acabamento</h3>
+        <p>Remoção limpa de suportes, liberação e teste mecânico de todas as articulações antes da entrega ou publicação.</p>
       </li>
     </ol>
   </section>
 
-  <!-- DESAFIOS -->
-  <section id="desafios" class="challenges">
+  <!-- DESAFIOS / BASTIDORES -->
+  <section id="desafios" class="section-border reveal">
     <div class="section-head">
-      <p class="eyebrow mono">/ dificuldades</p>
-      <h2>Desafios da Impressão 3D</h2>
-      <p class="section-lede">Trabalhar com impressão 3D envolve transformar projetos digitais em objetos físicos, o que exige equilibrar física, química e mecânica. O que parece diversão — ou até terapia — muitas vezes se revela fonte de dores de cabeça e estresse. A seguir, estão reunidos os principais desafios enfrentados na prática:</p>
+      <div class="section-head-copy">
+        <p class="eyebrow mono">/ bastidores técnicos</p>
+        <h2>Desafios reais da Impressão 3D</h2>
+        <p class="section-lede">Transformar arquivos digitais em objetos físicos exige dominar física, calibração e comportamento térmico dos plásticos. Clique nos módulos para ver como cada variável é controlada na prática.</p>
+      </div>
     </div>
 
-    <div class="challenges-content">
-      <h3>1. Desafios de Calibração e Configuração</h3>
-      <ul>
-        <li><strong>Nivelamento da Mesa (Bed Leveling):</strong> Um desalinhamento de fração de milímetro impede a aderência da primeira camada, resultando no descolamento de toda a peça.</li>
-        <li><strong>Ajuste do Z-Offset:</strong> Definir a distância exata entre o bico (nozzle) e a mesa é crucial para evitar o esmagamento excessivo ou a falta de contato do filamento.</li>
-        <li><strong>Afinação de Parâmetros de Fatiamento (Slicer):</strong> Encontrar a velocidade ideal, espessura de camada, temperatura do bico e da mesa varia para cada marca e tipo de filamento.</li>
-      </ul>
+    <div class="challenges-layout">
+      <div class="challenge-accordion" id="challenge-accordion">
+        <article class="challenge-item is-open" data-img="imagens/calibracao.jpg" data-title="Calibração e Primeira Camada" data-desc="Nivelamento preciso da mesa e ajuste de Z-offset ao décimo de milímetro garantem aderência uniforme sem esmagar o filamento.">
+          <button class="challenge-trigger" type="button" aria-expanded="true">
+            <span class="challenge-trigger-left">
+              <span class="challenge-num mono">01</span>
+              <h3>Calibração e Configuração</h3>
+            </span>
+            <span class="challenge-chevron">+</span>
+          </button>
+          <div class="challenge-panel">
+            <ul>
+              <li><strong>Nivelamento da Mesa:</strong> Frações de milímetro definem se a primeira camada adere perfeitamente ou solta durante o trajeto.</li>
+              <li><strong>Ajuste de Z-Offset:</strong> Distância exata entre o bico (nozzle) e a superfície de impressão para evitar esmagamento ou falhas de fusão.</li>
+              <li><strong>Perfis por Filamento:</strong> Velocidade, retração e temperatura afinadas individualmente para cada marca e cor.</li>
+            </ul>
+          </div>
+        </article>
 
-      <h3>2. Gestão de Materiais e Filamentos</h3>
-      <ul>
-        <li><strong>Higroscopia (Umidade):</strong> Materiais como PETG, TPU e Nylon absorvem umidade do ar rapidamente. Isso gera bolhas na extrusão, estampidos (pops), fiapos (stringing) e perda de resistência mecânica.</li>
-        <li><strong>Empenamento (Warping) e Delaminação:</strong> Encolhimento do plástico ao esfriar rapidamente, fazendo as bordas da peça levantarem da mesa ou as camadas se separarem.</li>
-        <li><strong>Entupimentos (Clogging):</strong> Resíduos de filamento queimado, poeira ou trocas incompletas de material travam o hotend, interrompendo a impressão no meio.</li>
-      </ul>
+        <article class="challenge-item" data-img="imagens/filamentos.jpeg" data-title="Gestão de Materiais e Umidade" data-desc="Polímeros como PETG e TPU são higroscópicos. Secagem prévia evita bolhas, estalos e perda de resistência entre camadas.">
+          <button class="challenge-trigger" type="button" aria-expanded="false">
+            <span class="challenge-trigger-left">
+              <span class="challenge-num mono">02</span>
+              <h3>Materiais e Higroscopia</h3>
+            </span>
+            <span class="challenge-chevron">+</span>
+          </button>
+          <div class="challenge-panel">
+            <ul>
+              <li><strong>Controle de Umidade:</strong> PETG e TPU absorvem umidade do ar, gerando fiapos (<em>stringing</em>) e microbolhas se não forem secos.</li>
+              <li><strong>Empenamento (Warping):</strong> Resfriamento desigual faz cantos levantarem da mesa; resolvido com temperatura controlada e <em>brim</em>.</li>
+              <li><strong>Prevenção de Entupimentos:</strong> Limpeza preventiva do hotend e purga correta ao alternar materiais de temperaturas diferentes.</li>
+            </ul>
+          </div>
+        </article>
 
-      <h3>3. Falhas na Impressão e Desperdício</h3>
-      <ul>
-        <li><strong>Efeito "Espaguete":</strong> Quando a peça perde a aderência à mesa, a impressora continua extrudando no ar, gerando uma emaranhado de filamento inutilizável.</li>
-        <li><strong>Suportes Difíceis e Marcas:</strong> Peças com ângulos acentuados exigem estruturas de suporte que consomem material, aumentam o tempo de impressão e deixam marcas difíceis de remover no acabamento.</li>
-        <li><strong>Falhas Ocultas em Impressões Longas:</strong> Uma falha na 20ª hora de uma impressão de 24 horas resulta em perda total de tempo e material.</li>
-      </ul>
+        <article class="challenge-item" data-img="imagens/falhas.jpg" data-title="Prevenção de Falhas e Desperdício" data-desc="Impressões longas exigem monitoramento constante para evitar descolamento, efeito espaguete e quebras estruturais.">
+          <button class="challenge-trigger" type="button" aria-expanded="false">
+            <span class="challenge-trigger-left">
+              <span class="challenge-num mono">03</span>
+              <h3>Falhas e Controle de Qualidade</h3>
+            </span>
+            <span class="challenge-chevron">+</span>
+          </button>
+          <div class="challenge-panel">
+            <ul>
+              <li><strong>Efeito "Espaguete":</strong> Quando a peça perde aderência no meio do trabalho, a extrusão no ar desperdiça horas de impressão.</li>
+              <li><strong>Suportes Inteligentes:</strong> Uso de suportes orgânicos/em árvore para reduzir marcas e facilitar a remoção sem danificar detalhes.</li>
+              <li><strong>Testes de Tolerância:</strong> Peças menores de validação garantem encaixes perfeitos antes de rodar impressões de 14+ horas.</li>
+            </ul>
+          </div>
+        </article>
 
-      <h3>4. Custos Visíveis e Ocultos</h3>
-      <ul>
-        <li><strong>Tempo de Modelagem e Fatiamento:</strong> Corrigir malhas 3D não estanque (non-manifold), desenhar suportes personalizados e otimizar a geometria consome horas de trabalho técnico.</li>
-        <li><strong>Consumo Energético:</strong> Manter a mesa aquecida (a 60°C ou até 100°C) e o bico (200°C–250°C) por dezenas de horas gera custos operacionais constantes.</li>
-        <li><strong>Manutenção Preventiva e Peças de Reposição:</strong> Troca periódica de bicos desgastados, correias, tubos de PTFE, folhas de PEI e lubrificação de eixos.</li>
-        <li><strong>Pós-Processamento:</strong> Remoção manual de suportes, lixamento, primer, pintura ou banho de vapor químico (para materiais como ABS) exigem tempo e equipamentos de proteção.</li>
-      </ul>
+        <article class="challenge-item" data-img="imagens/malha_articulado_Blender.png" data-title="Modelagem, Custos Ocultos e Pós-Processamento" data-desc="O valor de uma peça vai muito além do peso do plástico: envolve reparo de malhas no Blender, energia térmica, manutenção e acabamento manual.">
+          <button class="challenge-trigger" type="button" aria-expanded="false">
+            <span class="challenge-trigger-left">
+              <span class="challenge-num mono">04</span>
+              <h3>Modelagem e Pós-Processamento</h3>
+            </span>
+            <span class="challenge-chevron">+</span>
+          </button>
+          <div class="challenge-panel">
+            <ul>
+              <li><strong>Correção de Malhas:</strong> Geometrias não estanques (<em>non-manifold</em>) precisam de reparo antes do fatiamento.</li>
+              <li><strong>Manutenção Preventiva:</strong> Substituição periódica de bicos, correias, lubrificação de eixos e limpeza de placas PEI.</li>
+              <li><strong>Acabamento Manual:</strong> Remoção cuidadosa de suportes, testes de articulação e inspeção visual final.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <aside class="challenge-stage" aria-live="polite">
+        <img id="challenge-img" src="imagens/calibracao.jpg" alt="Calibração da mesa de impressão 3D">
+        <div class="challenge-stage-caption">
+          <strong id="challenge-caption-title">Calibração e Primeira Camada</strong>
+          <p id="challenge-caption-desc">Nivelamento preciso da mesa e ajuste de Z-offset ao décimo de milímetro garantem aderência uniforme sem esmagar o filamento.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SIMULADOR DE PROJETO -->
+  <section id="orcamento" class="section-border reveal">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <p class="eyebrow mono">/ projeto sob medida</p>
+        <h2>Monte uma especificação inicial</h2>
+        <p class="section-lede">Tem uma ideia ou arquivo 3D? Configure as opções abaixo para gerar um resumo técnico pronto e conversar comigo diretamente pelo WhatsApp ou e-mail.</p>
+      </div>
+    </div>
+
+    <div class="estimator-grid">
+      <div class="estimator-form">
+        <div class="field-group">
+          <label>01. TIPO DE PROJETO</label>
+          <div class="option-pills" data-group="type">
+            <button type="button" class="option-pill is-active" data-value="Brinquedo / Peça Articulada">Articulado</button>
+            <button type="button" class="option-pill" data-value="Peça Funcional / Suporte">Peça Funcional</button>
+            <button type="button" class="option-pill" data-value="Protótipo / Modelagem do zero">Protótipo / Blender</button>
+            <button type="button" class="option-pill" data-value="Impressão de arquivo STL pronto">Tenho o arquivo (STL)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>02. MATERIAL PREFERIDO</label>
+          <div class="option-pills" data-group="material">
+            <button type="button" class="option-pill is-active" data-value="PLA (Decorativo / Articulado)">PLA</button>
+            <button type="button" class="option-pill" data-value="PETG (Resistência mecânica e térmica)">PETG</button>
+            <button type="button" class="option-pill" data-value="TPU 95A (Flexível / Borracha)">TPU 95A</button>
+            <button type="button" class="option-pill" data-value="A definir com orientação">Me ajude a escolher</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>03. NÍVEL DE DETALHE (CAMADA)</label>
+          <div class="option-pills" data-group="quality">
+            <button type="button" class="option-pill" data-value="0.12 mm (Alta definição)">0.12 mm Fino</button>
+            <button type="button" class="option-pill is-active" data-value="0.20 mm (Equilíbrio padrão)">0.20 mm Padrão</button>
+            <button type="button" class="option-pill" data-value="0.28 mm (Protótipo rápido / Estrutural)">0.28 mm Rápido</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="est-link">04. LINK DE REFERÊNCIA OU MODELO (OPCIONAL)</label>
+          <input id="est-link" class="field-input" type="url" placeholder="Ex.: https://www.printables.com/... ou Thingiverse">
+        </div>
+
+        <div class="field-group">
+          <label for="est-notes">05. TAMANHO APROXIMADO / COR / OBSERVAÇÕES</label>
+          <textarea id="est-notes" class="field-textarea" rows="3" placeholder="Ex.: cerca de 18 cm, cor preta fosca ou duas cores..."></textarea>
+        </div>
+      </div>
+
+      <aside class="estimator-summary">
+        <p class="eyebrow mono" style="margin:0;">resumo gerado automaticamente</p>
+        <h3>Especificação da consulta</h3>
+        <div class="summary-box" id="estimator-output"></div>
+        <div class="summary-actions">
+          <a id="est-whatsapp" class="btn btn-primary" href="https://wa.me/5551991127149" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+          <a id="est-email" class="btn btn-ghost" href="mailto:paulo.kras@gmail.com">Enviar por e-mail</a>
+        </div>
+        <p class="summary-disclaimer">
+          * Como o estúdio está em fase de estruturação, esta ferramenta organiza seu pedido técnico para analisarmos viabilidade, prazo e custo personalizado sem compromisso.
+        </p>
+      </aside>
     </div>
   </section>
 
   <!-- SOBRE -->
-  <section id="sobre" class="about">
-    <div class="about-inner">
-      <p class="eyebrow mono">/ sobre</p>
-      <h2>Oi, eu sou o Paulo</h2>
-      <p>
-        Curioso por impressão 3D, com foco especial em brinquedos articulados flexíveis —
-        peças que já saem da impressora se movendo, sem parafuso ou cola. No caminho, também
-        fui aprendendo Blender para modelar minhas próprias peças do zero.
-      </p>
-      <p>
-        Esse espaço reúne o que vou imprimindo: experimentos, peças funcionais para casa e
-        oficina, e alguns projetos que só existem porque eu queria ver se dava certo.
-      </p>
+  <section id="sobre" class="section-border reveal">
+    <div class="about-grid">
+      <div class="about-inner">
+        <p class="eyebrow mono">/ sobre</p>
+        <h2>Oi, eu sou o Paulo</h2>
+        <p>
+          Sou entusiasta e pesquisador de impressão 3D FDM, com foco especial em brinquedos articulados flexíveis —
+          peças que já saem da impressora se movendo, sem parafusos ou cola. No processo, também venho desenvolvendo
+          habilidades no Blender para modelar peças autorais do zero.
+        </p>
+        <p>
+          A <strong>3D Kras</strong> nasce para reunir esses estudos, protótipos funcionais e peças exclusivas em um único lugar,
+          construindo uma base sólida de testes reais antes mesmo da abertura comercial completa.
+        </p>
+      </div>
+
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <strong>Foco em Print-in-Place</strong>
+          <span>Design inteligente de dobradiças e juntas já articuladas na mesa.</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Modelagem própria no Blender</strong>
+          <span>Adaptação de escalas, reparo de malhas e criação de suportes sob medida.</span>
+        </div>
+        <div class="highlight-card">
+          <strong>Transparência técnica</strong>
+          <span>Cada peça documentada com material, tempo de máquina e aprendizado real.</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- CONTATO -->
-  <section id="contato" class="contact">
-    <div class="contact-inner">
-      <p class="eyebrow mono">/ contato</p>
-      <h2>Bora conversar sobre uma peça?</h2>
-      <p class="section-lede">Me chame para trocar ideia sobre um projeto, pedir uma peça sob encomenda ou só falar de impressão 3D.</p>
+  <section id="contato" class="section-border reveal">
+    <div class="contact-card">
+      <div>
+        <p class="eyebrow mono">/ contato</p>
+        <h2>Bora conversar sobre um projeto 3D?</h2>
+        <p>Me chame para trocar ideia sobre uma peça, validar um protótipo ou acompanhar as novidades da 3D Kras.</p>
+      </div>
       <div class="contact-links">
-        <a href="mailto:paulo.kras@gmail.com" class="contact-link">paulo.kras@gmail.com</a>
+        <a href="https://wa.me/5551991127149" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+        <a href="mailto:paulo.kras@gmail.com" class="btn btn-ghost">paulo.kras@gmail.com</a>
       </div>
     </div>
   </section>
@@ -237,16 +521,49 @@
 </main>
 
 <footer class="site-footer">
-  <p class="mono"> · feito camada por camada · </p>
-  <div class="social-links">
-    <a href="https://www.instagram.com/pauloschmittkras/" target="_blank" rel="noopener">
-      <img src="https://cdn.simpleicons.org/instagram" alt="Instagram" class="social-icon"></a>
-    <a href="https://www.facebook.com/3dkrasImpressoes" target="_blank" rel="noopener">
-      <img src="https://cdn.simpleicons.org/facebook" alt="Facebook" class="social-icon"></a>
-    <a href="https://wa.me/5551991127149" target="_blank" rel="noopener">
-      <img src="https://cdn.simpleicons.org/whatsapp" alt="WhatsApp" class="social-icon">(51) 991127149</a>
+  <div class="footer-inner">
+    <p class="footer-copy mono">3D Kras · feito camada por camada por Paulo Kras</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/pauloschmittkras/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        Instagram
+      </a>
+      <a href="https://www.facebook.com/3dkrasImpressoes" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        Facebook
+      </a>
+      <a href="https://wa.me/5551991127149" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        (51) 99112-7149
+      </a>
+    </div>
   </div>
 </footer>
+
+<!-- MODAL LIGHTBOX -->
+<div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Fechar detalhes">✕</button>
+    <div class="modal-media">
+      <div class="modal-stage" id="modal-stage"></div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+    </div>
+    <div class="modal-info">
+      <span class="work-category mono" id="modal-category">Articulados</span>
+      <h3 id="modal-title">Nome do projeto</h3>
+      <p id="modal-desc"></p>
+      <div class="modal-specs mono">
+        <div class="modal-spec-row"><span>Material</span><strong id="modal-material">PLA</strong></div>
+        <div class="modal-spec-row"><span>Ficha técnica</span><strong id="modal-detail">—</strong></div>
+        <div class="modal-spec-row"><span>Status</span><strong>100% testado</strong></div>
+      </div>
+      <div class="modal-actions">
+        <a id="modal-whatsapp" class="btn btn-primary" href="https://wa.me/5551991127149" target="_blank" rel="noopener">Consultar esta peça no WhatsApp</a>
+        <button id="modal-close-secondary" type="button" class="btn btn-ghost">Voltar ao portfólio</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
